@@ -87,6 +87,7 @@ plugins:
                     - Tracing: voice/tracing.md
                 - Agent visualization: visualization.md
                 - REPL utility: repl.md
+                - Troubleshooting: troubleshooting.md
                 - Examples: examples.md
                 - Release process/changelog: release.md
 
