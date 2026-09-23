@@ -921,6 +921,12 @@ class AnyLLMModel(Model):
                 }
             elif http_options is None:
                 extra_kwargs["http_options"] = {"headers": headers}
+        elif self._provider_name == "bedrock":
+            # any-llm passes extra kwargs straight to boto3 Converse, which has no per-request
+            # headers. Send extra_headers only when the caller set some, so the default
+            # User-Agent alone does not break every call.
+            if model_settings.extra_headers or HEADERS_OVERRIDE.get():
+                extra_kwargs["extra_headers"] = headers
         else:
             extra_kwargs["extra_headers"] = headers
 
